@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire de Motivation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .h1{
+
+    }
+
+    .required {
+      color: red;
+      margin-left: 3px;
+    }
+
+    /* Bande défilante H1 */
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      background: transparent;
+      white-space: nowrap;
+      margin-bottom: 10px;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 15s linear infinite;
+      font-size: 22px;
+      color: #ee2187;
+      font-weight: bold;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #4facfe;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .submit-btn {
+      background: #4facfe;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-size: 18px;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #0078d7;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* 🌸 Petales effet */
+    .flower {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ff69b4, #ff1493);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fallFlower linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fallFlower {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Effet titre défilant -->
+  <div class="marquee-container">
+    <div class="marquee-text">
+      BIENVENUE SUR LA PAGE WEB DE TANWALBOUGOU - DESTINATION A NE PAS MANQUER
+    </div>
+  </div>
+
+  <!-- Conteneur du formulaire -->
+  <div class="form-container">
+    <h1>Motivation Village</h1>
+    <form action="enregistrer.php" method="POST">
+      <div class="form-group">
+        <label for="nom">NOM<span class="required">*</span></label>
+        <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required>
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom<span class="required">*</span></label>
+        <input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+      </div>
+      <div class="form-group">
+        <label for="age">Âge<span class="required">*</span></label>
+        <input type="number" id="age" name="age" placeholder="Entrez votre âge" required>
+      </div>
+      <div class="form-group">
+        <label for="numero">Numéro<span class="required">*</span></label>
+        <input type="tel" id="numero" name="numero" placeholder="Entrez votre numéro de téléphone" required>
+      </div>
+      <div class="form-group">
+        <label for="motivation">Votre motivation après la guerre<span class="required">*</span></label>
+        <textarea id="motivation" name="motivation" placeholder="Décrivez votre motivation pour votre village…" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Soumettre</button>
+    </form>
+    <div class="footer">
+      &copy; 2024 @ Motivation Village
+    </div>
+  </div>
+
+  <!-- Script pour générer les fleurs -->
+  <script>
+    const nbFleurs = 40;
+
+    for (let i = 0; i < nbFleurs; i++) {
+      const flower = document.createElement("div");
+      flower.classList.add("flower");
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = 5 + Math.random() * 10 + "s";
+      flower.style.animationDelay = Math.random() * 5 + "s";
+      flower.style.background = `radial-gradient(circle, hsl(${Math.random()*360}, 100%, 75%), #fff)`;
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
